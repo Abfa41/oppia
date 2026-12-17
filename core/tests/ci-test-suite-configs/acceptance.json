@@ -292,8 +292,8 @@
     },
     {
       "name": "logged-out-user/choose-what-to-do-from-the-last-card-of-an-exploration",
-      "module": "core/tests/puppeteer-acceptance-tests/specs/logged-out-user/choose-what-to-do-from-the-last-card-of-an-exploration.spec.ts",
-      "framework": "puppeteer"
+      "module": "core/tests/playwright-acceptance-tests/specs/logged-out-user/choose-what-to-do-from-the-last-card-of-an-exploration.spec.ts",
+      "framework": "playwright"
     },
     {
       "name": "logged-out-user/change-site-language-and-engage-with-original-exploration",
@@ -702,8 +702,8 @@
     },
     {
       "name": "translation-coordinator/manage-contributors-translation-review-rights",
-      "module": "core/tests/puppeteer-acceptance-tests/specs/translation-coordinator/manage-contributors-translation-review-rights.spec.ts",
-      "framework": "puppeteer"
+      "module": "core/tests/playwright-acceptance-tests/specs/translation-coordinator/manage-contributors-translation-review-rights.spec.ts",
+      "framework": "playwright"
     },
     {
       "name": "practice-question-coordinator/manage-contributors-question-review-submission-rights",
@@ -772,8 +772,8 @@
     },
     {
       "name": "exploration-editor/delete-lesson-creators-user-profile",
-      "module": "core/tests/puppeteer-acceptance-tests/specs/exploration-editor/delete-lesson-creators-user-profile.spec.ts",
-      "framework": "puppeteer"
+      "module": "core/tests/playwright-acceptance-tests/specs/exploration-editor/delete-lesson-creators-user-profile.spec.ts",
+      "framework": "playwright"
     },
     {
       "name": "contributor-dashboard-admin/manage-auto-translation-configuration",

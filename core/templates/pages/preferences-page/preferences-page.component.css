@@ -96,14 +96,17 @@
   outline: 2px solid #0060df;
   text-decoration: underline;
 }
-a.delete-btn, 
-a.delete-btn:hover, 
-a.delete-btn:visited,
-a.delete-btn:active,
-a.export-btn, 
-a.export-btn:hover, 
-a.export-btn:visited,
-a.export-btn:active {
+/* This rule out-specifies the global `.oppia-dashboard-container a`
+   rules in oppia.css, which would otherwise render the button-styled
+   anchors with black text and an underline on focus. */
+.oppia-dashboard-container a.e2e-test-delete-account-button,
+.oppia-dashboard-container a.e2e-test-export-account-button,
+.oppia-dashboard-container a.e2e-test-delete-account-button:hover,
+.oppia-dashboard-container a.e2e-test-delete-account-button:focus,
+.oppia-dashboard-container a.e2e-test-delete-account-button:visited,
+.oppia-dashboard-container a.e2e-test-export-account-button:hover,
+.oppia-dashboard-container a.e2e-test-export-account-button:focus,
+.oppia-dashboard-container a.e2e-test-export-account-button:visited {
   color: #fff;
   text-decoration: none;
 }

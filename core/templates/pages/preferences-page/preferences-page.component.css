@@ -99,14 +99,14 @@
 /* This rule out-specifies the global `.oppia-dashboard-container a`
    rules in oppia.css, which would otherwise render the button-styled
    anchors with black text and an underline on focus. */
-.oppia-dashboard-container a.e2e-test-delete-account-button,
-.oppia-dashboard-container a.e2e-test-export-account-button,
-.oppia-dashboard-container a.e2e-test-delete-account-button:hover,
-.oppia-dashboard-container a.e2e-test-delete-account-button:focus,
-.oppia-dashboard-container a.e2e-test-delete-account-button:visited,
-.oppia-dashboard-container a.e2e-test-export-account-button:hover,
-.oppia-dashboard-container a.e2e-test-export-account-button:focus,
-.oppia-dashboard-container a.e2e-test-export-account-button:visited {
+.oppia-dashboard-container a.preferences-delete-account-link,
+.oppia-dashboard-container a.preferences-export-account-link,
+.oppia-dashboard-container a.preferences-delete-account-link:hover,
+.oppia-dashboard-container a.preferences-delete-account-link:focus,
+.oppia-dashboard-container a.preferences-delete-account-link:visited,
+.oppia-dashboard-container a.preferences-export-account-link:hover,
+.oppia-dashboard-container a.preferences-export-account-link:focus,
+.oppia-dashboard-container a.preferences-export-account-link:visited {
   color: #fff;
   text-decoration: none;
 }

@@ -361,7 +361,7 @@
         </label>
         <div class="col-lg-8 col-md-8 col-sm-8">
           <a href="/delete-account"
-             class="btn btn-danger e2e-test-delete-account-button preferences-page-tab-focus">
+             class="btn btn-danger e2e-test-delete-account-button preferences-delete-account-link preferences-page-tab-focus">
             {{ 'I18N_DELETE_ACCOUNT_PAGE_HEADING' | translate }}
           </a>
           <span class="form-text d-block oppia-form-text">
@@ -378,7 +378,7 @@
         </label>
         <div class="col-lg-8 col-md-8 col-sm-8" *ngIf="!exportingData">
           <a href="/export-account-handler"
-             class="btn btn-primary e2e-test-export-account-button preferences-page-tab-focus"
+             class="btn btn-primary e2e-test-export-account-button preferences-export-account-link preferences-page-tab-focus"
              (click)="handleExportDataClick()">
             {{ 'I18N_PREFERENCES_EXPORT_ACCOUNT' | translate }}
           </a>

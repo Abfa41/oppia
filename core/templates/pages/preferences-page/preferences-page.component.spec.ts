@@ -21,6 +21,7 @@ import {FormGroup} from '@angular/forms';
 import {
   ComponentFixture,
   fakeAsync,
+  flushMicrotasks,
   TestBed,
   tick,
   waitForAsync,
@@ -595,6 +596,79 @@ describe('Preferences Page Component', () => {
       componentInstance.handleExportDataClick();
       expect(componentInstance.exportingData).toBeTrue();
     });
+
+    it('should render delete and export account controls as links without nested buttons', fakeAsync(() => {
+      spyOn(userService, 'getUserInfoAsync').and.returnValue(
+        Promise.resolve(
+          new UserInfo(
+            ['USER_ROLE'],
+            false,
+            false,
+            false,
+            false,
+            false,
+            'en',
+            'test',
+            'test_email@example.com',
+            true
+          )
+        )
+      );
+      fixture.detectChanges();
+      flushMicrotasks();
+      fixture.detectChanges();
+
+      const deleteAccountLink = fixture.nativeElement.querySelector(
+        'a.e2e-test-delete-account-button'
+      ) as HTMLAnchorElement;
+      const exportAccountLink = fixture.nativeElement.querySelector(
+        'a.e2e-test-export-account-button'
+      ) as HTMLAnchorElement;
+
+      expect(deleteAccountLink).not.toBeNull();
+      expect(exportAccountLink).not.toBeNull();
+      expect(deleteAccountLink.querySelector('button')).toBeNull();
+      expect(exportAccountLink.querySelector('button')).toBeNull();
+      expect(deleteAccountLink.getAttribute('href')).toBe('/delete-account');
+      expect(exportAccountLink.getAttribute('href')).toBe(
+        '/export-account-handler'
+      );
+      expect(deleteAccountLink.getAttribute('aria-label')).toBeNull();
+      expect(exportAccountLink.getAttribute('aria-label')).toBeNull();
+      expect(exportAccountLink.getAttribute('title')).toBeNull();
+      expect(deleteAccountLink.classList).toContain('btn');
+      expect(deleteAccountLink.classList).toContain('btn-danger');
+      expect(deleteAccountLink.classList).toContain(
+        'preferences-page-tab-focus'
+      );
+      expect(exportAccountLink.classList).toContain('btn');
+      expect(exportAccountLink.classList).toContain('btn-primary');
+      expect(exportAccountLink.classList).toContain(
+        'preferences-page-tab-focus'
+      );
+
+      const profileLink = fixture.nativeElement.querySelector(
+        'a.e2e-test-go-to-profile-page'
+      ) as HTMLAnchorElement;
+      expect(profileLink).not.toBeNull();
+      // WCAG 2.5.3 Label in Name: the accessible name must contain the
+      // visible link text (the username).
+      const profileLinkAriaLabel = profileLink.getAttribute('aria-label');
+      expect(profileLinkAriaLabel).not.toBeNull();
+      expect(profileLinkAriaLabel).toContain('test');
+      expect(profileLink.getAttribute('href')).toBe('/profile/test');
+      expect(profileLink.classList).toContain('preferences-page-tab-focus');
+      expect(profileLink.classList).toContain('e2e-test-go-to-profile-page');
+
+      // Prevent the anchor's default navigation so the click only exercises
+      // the component's click handler.
+      exportAccountLink.addEventListener('click', event =>
+        event.preventDefault()
+      );
+      spyOn(componentInstance, 'handleExportDataClick').and.callThrough();
+      exportAccountLink.click();
+      expect(componentInstance.handleExportDataClick).toHaveBeenCalled();
+    }));
 
     it('should show edit profile picture modal', fakeAsync(() => {
       let profilePictureDataUrl = 'data:image/png;base64,JUMzJTg3JTJD';
